@@ -1,0 +1,90 @@
+images: stock ef3730cae93c9bdc..  mod 928ad429bf425033..  new 81e47b90bb620553..
+  [PASS] all three images are 8 MB                                        
+== 1. everything outside FVMAIN_COMPACT
+  [PASS] descriptor: new == mod                                           
+  [PASS] ME: new == mod                                                   
+  [PASS] NVAR FV: new == mod                                              
+  [PASS] top 128K: new == mod                                             
+  [PASS] PEI FV: new == mod, and vs stock only the NBPEI byte + its checksum 
+  [PASS] FVMAIN_COMPACT / PEI FV headers identical                        
+== 2. FVMAIN_COMPACT file chain
+  [PASS] same files in the same order as the mod image                    [('ae717c2f', '0x18b450'), ('e4536585', '0x340'), ('17088572', '0x15418'), ('efd652cc', '0x211c')]
+  [PASS]   ae717c2f header/data checksum valid                            
+  [PASS]   e4536585 header/data checksum valid                            
+  [PASS]   17088572 header/data checksum valid                            
+  [PASS]   efd652cc header/data checksum valid                            
+  [PASS] microcode raw file + PEIMs after the pad file byte-identical to the mod image 95540 bytes
+  [PASS] their offset modulo 4096 preserved (stock, mod and new)          0x1897F0 -> 0x18A7F0 -> 0x18B7F0 (mod 0x7F0)
+  [PASS] erased gap before the pad file, pad file valid and 8-byte multiple, erased tail pad 0x340 bytes at 0x6DB498, 250608 bytes free
+== 3. nested DXE volume
+  [PASS] outer FFS header: only the size and the two checksums differ     bytes ['0x10', '0x11', '0x14', '0x15'], size 0x189C02 -> 0x18B450
+  [PASS] trailing section after the volume image identical                36 bytes
+  [PASS] volume header changed only in FvLength, header checksum and block count bytes ['0x21', '0x32', '0x33', '0x38']
+  [PASS] FvLength is a whole number of 4 KB blocks and the block map says so 0x752000 -> 0x757000 (1879 blocks)
+  [PASS] volume header checksum valid                                     
+  [PASS] same files in the same order, plus exactly one at the end        192 -> 193 files
+  [PASS] no offset change for any existing file                           last old file at 0x750F58
+  [PASS] all header/data checksums valid                                  
+  [PASS] free space erased                                                0x1878 bytes free (was 0xE30)
+  [PASS] Nvme file: DXE driver, CHECKSUM attribute, state as the other files size 0x45B5
+  [PASS] Nvme file: no dependency section, one compression-NONE wrapper   
+  [PASS] Nvme PE32 == donor PE32                                          17792 bytes, sha256 1754d17089d8d6c4..
+  [PASS] Nvme other sections: one UI section named 'Nvme'                 'Nvme\x00'
+  [PASS] Nvme PE32+: x64, boot/runtime driver, relocatable, aligned like the F15 modules subsystem 11
+== 4. the Above-4G changes are still in place (read back from the new image)
+  [PASS] PciBus         PE32 == patched module, other sections unchanged  55840 bytes
+  [PASS] PciHostBridge  PE32 == patched module, other sections unchanged  11296 bytes
+  [PASS] Runtime        PE32 == patched module, other sections unchanged  72000 bytes
+  [PASS] AmiBoardInfo   PE32 == patched module, other sections unchanged  57536 bytes
+  [PASS] exactly the four patched modules differ from stock               ['cbc59c4a', '3c1de39f', '9f3a0016', '8d6756b9']
+  [PASS] NBPEI PE32 carries the 39-bit CPU HOB byte                       
+== 5. UEFIExtract dumps (independent tool)
+  [PASS] nested volume extracted by UEFIExtract: new == bytes decompressed here 
+  [PASS] nested volume extracted by UEFIExtract: mod == bytes decompressed here 
+  [PASS] UEFIExtract report lists it as a DXE driver named Nvme               |   N/A    | 000045B5 | BD41DD53 | ------- 634E8DB5-C432-43BE-A653-9CA2922CC458 | Nvme
+  [PASS] PE32 re-extracted by UEFIExtract from the new image == donor PE32 sha256 1754d17089d8d6c406473c5e8bff50b99d6bbb8f18e66f7ac47d1c1225f7a8db
+  [PASS] every module row of the mod report reappears in the new report, except the two outer files whose size changed 255 module rows; changed: ['FV_MAIN_NESTED', 'Padding file']
+  [PASS] the new report has exactly one module row more than the mod report 
+
+RESULT: 41 checks, 41 passed
+
+====================================================================================================
+CPU emulation (emu_test.py) of the patched PciHostBridge read back from the NVMe image, stock module as control
+====================================================================================================
+== ORIGINAL PciHostBridge
+  i=1 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=2 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=3 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x100000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x400000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x800000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=5 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  i=6 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  init path (original): AddMemorySpace calls=0 args_ok=True callee-saved+rsp intact=True eax_after=0x306C0 -> PASS
+  init tail (original): AddMemorySpace calls=1 args+order ok=True callee-saved+rsp intact=True eax=0x306C0 -> PASS
+  SubmitResources 16GB PMEM64 (original): status=0x8000000000000002 entry4.len=0x0 align=0x0 status=0 -> PASS
+  base=0x0000D0000000 len=0x10000000: -> 0x9A6 rax=0xD0000000 gDS calls=0 (want 0) PASS
+  base=0x0000FFFFFFF0 len=0x10: -> 0x9A6 rax=0xFFFFFFF0 gDS calls=0 (want 0) PASS
+  base=0x000100000000 len=0x100000000: -> 0x9A6 rax=0x100000000 gDS calls=0 (want 0) PASS
+  base=0x007000000000 len=0x1000000000: -> 0x9A6 rax=0x7000000000 gDS calls=0 (want 0) PASS
+  base=0x7FFFF0000000 len=0x400000000: -> 0x9A6 rax=0x7FFFF0000000 gDS calls=0 (want 0) PASS
+== MODIFIED PciHostBridge
+  i=1 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=2 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=3 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x100000000: -> 0x924 [rsp+0x70]=0x7fffffffff  (want 0x924, 0x7fffffffff) PASS
+  i=4 len=0x400000000: -> 0x924 [rsp+0x70]=0x7fffffffff  (want 0x924, 0x7fffffffff) PASS
+  i=4 len=0x800000000: -> 0x924 [rsp+0x70]=0x7fffffffff  (want 0x924, 0x7fffffffff) PASS
+  i=5 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  i=6 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  init path (modified): AddMemorySpace calls=1 args_ok=True callee-saved+rsp intact=True eax_after=0x306C0 -> PASS
+  init tail (modified): AddMemorySpace calls=2 args+order ok=True callee-saved+rsp intact=True eax=0x306C0 -> PASS
+  SubmitResources 16GB PMEM64 (modified): status=0x0 entry4.len=0x400000000 align=0xFFFFFFFFF status=1 -> PASS
+  base=0x0000D0000000 len=0x10000000: -> 0x9A6 rax=0xD0000000 gDS calls=0 (want 0) PASS
+  base=0x0000FFFFFFF0 len=0x10: -> 0x9A6 rax=0xFFFFFFF0 gDS calls=0 (want 0) PASS
+  base=0x000100000000 len=0x100000000: -> 0x9A6 rax=0x100000000 gDS calls=1 (want 1) PASS
+  base=0x007000000000 len=0x1000000000: -> 0x9A6 rax=0x7000000000 gDS calls=1 (want 1) PASS
+  base=0x7FFFF0000000 len=0x400000000: -> 0x9A6 rax=0x7FFFF0000000 gDS calls=1 (want 1) PASS
+RESULT: ALL PASS

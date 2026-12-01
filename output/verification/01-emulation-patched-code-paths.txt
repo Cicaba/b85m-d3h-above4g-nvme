@@ -1,0 +1,37 @@
+== ORIGINAL PciHostBridge
+  i=1 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=2 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=3 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x100000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x400000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x800000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=5 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  i=6 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  init path (original): AddMemorySpace calls=0 args_ok=True callee-saved+rsp intact=True eax_after=0x306C0 -> PASS
+  init tail (original): AddMemorySpace calls=1 args+order ok=True callee-saved+rsp intact=True eax=0x306C0 -> PASS
+  SubmitResources 16GB PMEM64 (original): status=0x8000000000000002 entry4.len=0x0 align=0x0 status=0 -> PASS
+  base=0x0000D0000000 len=0x10000000: -> 0x9A6 rax=0xD0000000 gDS calls=0 (want 0) PASS
+  base=0x0000FFFFFFF0 len=0x10: -> 0x9A6 rax=0xFFFFFFF0 gDS calls=0 (want 0) PASS
+  base=0x000100000000 len=0x100000000: -> 0x9A6 rax=0x100000000 gDS calls=0 (want 0) PASS
+  base=0x007000000000 len=0x1000000000: -> 0x9A6 rax=0x7000000000 gDS calls=0 (want 0) PASS
+  base=0x7FFFF0000000 len=0x400000000: -> 0x9A6 rax=0x7FFFF0000000 gDS calls=0 (want 0) PASS
+== MODIFIED PciHostBridge
+  i=1 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=2 len=0x10000000: -> 0x910 [rsp+0x70]=stale  (want 0x910, stale) PASS
+  i=3 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x10000000: -> 0x924 [rsp+0x70]=stale  (want 0x924, stale) PASS
+  i=4 len=0x100000000: -> 0x924 [rsp+0x70]=0x7fffffffff  (want 0x924, 0x7fffffffff) PASS
+  i=4 len=0x400000000: -> 0x924 [rsp+0x70]=0x7fffffffff  (want 0x924, 0x7fffffffff) PASS
+  i=4 len=0x800000000: -> 0x924 [rsp+0x70]=0x7fffffffff  (want 0x924, 0x7fffffffff) PASS
+  i=5 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  i=6 len=0x100: -> 0x9B5 [rsp+0x70]=stale  (want 0x9B5, stale) PASS
+  init path (modified): AddMemorySpace calls=1 args_ok=True callee-saved+rsp intact=True eax_after=0x306C0 -> PASS
+  init tail (modified): AddMemorySpace calls=2 args+order ok=True callee-saved+rsp intact=True eax=0x306C0 -> PASS
+  SubmitResources 16GB PMEM64 (modified): status=0x0 entry4.len=0x400000000 align=0xFFFFFFFFF status=1 -> PASS
+  base=0x0000D0000000 len=0x10000000: -> 0x9A6 rax=0xD0000000 gDS calls=0 (want 0) PASS
+  base=0x0000FFFFFFF0 len=0x10: -> 0x9A6 rax=0xFFFFFFF0 gDS calls=0 (want 0) PASS
+  base=0x000100000000 len=0x100000000: -> 0x9A6 rax=0x100000000 gDS calls=1 (want 1) PASS
+  base=0x007000000000 len=0x1000000000: -> 0x9A6 rax=0x7000000000 gDS calls=1 (want 1) PASS
+  base=0x7FFFF0000000 len=0x400000000: -> 0x9A6 rax=0x7FFFF0000000 gDS calls=1 (want 1) PASS
+RESULT: ALL PASS

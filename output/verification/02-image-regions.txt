@@ -1,0 +1,9 @@
+descriptor region          0x000000-0x001000         0 bytes differ
+ME region                  0x001000-0x500000         0 bytes differ
+BIOS: NVAR FV              0x500000-0x550000         0 bytes differ
+BIOS: FVMAIN_COMPACT FV    0x550000-0x730000   1704156 bytes differ in 6849 range(s): 0x550058..0x550059, 0x55005C..0x55005D, 0x550060..0x550061, 0x550120..0x550231, 0x550233..0x550380, 0x550382..0x5503D3
+BIOS: PEI FV               0x730000-0x7E0000         2 bytes differ OK: exactly the NBPEI code byte (0x24->0x27) and its FFS data checksum (0xE4->0xE1)
+BIOS: top 128K             0x7E0000-0x800000         0 bytes differ
+FVMAIN_COMPACT             header: length 0x1E0000 hdr 0x48 rev 2 checksum 0x0000 -> identical to stock, checksum valid
+PEI FV                     header: length 0xD0000 hdr 0x48 rev 2 checksum 0x0000 -> identical to stock, checksum valid
+RESULT: PASS

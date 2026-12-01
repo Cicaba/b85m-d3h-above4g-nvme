@@ -1,0 +1,35 @@
+== 1. image regions
+  [PASS] descriptor untouched                                           
+  [PASS] ME untouched                                                   
+  [PASS] NVAR FV untouched                                              
+  [PASS] top 128K untouched                                             
+  [PASS] PEI FV: only the NBPEI byte and its FFS checksum changed       ['0x7d5e31', '0x7d7c0f']
+  [PASS] FVMAIN_COMPACT / PEI FV headers identical                      
+== 2. FVMAIN_COMPACT file chain (independent parser)
+  [PASS] same files in the same order                                   [('ae717c2f', '0x189c02'), ('e4536585', '0xb88'), ('17088572', '0x15418'), ('efd652cc', '0x211c')]
+  [PASS]   ae717c2f header checksum / data checksum                     
+  [PASS]   e4536585 header checksum / data checksum                     
+  [PASS]   17088572 header checksum / data checksum                     
+  [PASS]   efd652cc header checksum / data checksum                     
+  [PASS] microcode raw file + PEIMs after the pad file byte-identical   95540 bytes
+  [PASS] their offset modulo 4096 preserved                             0x7F0 -> 0x7F0
+== 3. nested DXE volume, file by file
+  [PASS] same non-pad files in the same order                           192 files
+  [PASS] all header/data checksums valid                                
+  [PASS] pad files identical                                            
+  [PASS] free space erased                                              0xE30 bytes free
+  [PASS] exactly the four patched files differ                          ['cbc59c4a', '3c1de39f', '9f3a0016', '8d6756b9']
+  [PASS] files only shift by multiples of 16 bytes (alignment kept)     ['+0', '+896', '+1120']
+== 4. module contents read back from the modified image
+  [PASS] PciBus         PE32 == patched module                          55840 bytes
+  [PASS] PciBus         other sections (deps, UI, ...) unchanged        
+  [PASS] PciHostBridge  PE32 == patched module                          11296 bytes
+  [PASS] PciHostBridge  other sections (deps, UI, ...) unchanged        
+  [PASS] Runtime        PE32 == patched module                          72000 bytes
+  [PASS] Runtime        other sections (deps, UI, ...) unchanged        
+  [PASS] AmiBoardInfo   PE32 == patched module                          57536 bytes
+  [PASS] AmiBoardInfo   other sections (deps, UI, ...) unchanged        
+== 5. NBPEI read back
+  [PASS] NBPEI PE32 carries the 39-bit CPU HOB byte                     
+
+RESULT: 28 checks, 28 passed

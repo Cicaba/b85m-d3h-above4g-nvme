@@ -1,0 +1,38 @@
+65,66c65,66
+<  File                | Volume image          | 00189771 | --- AE717C2F-1A42-4F2B-8861-78B79CA07E07 
+<  Section             | Compressed            | 00189759 | ---- Compressed section
+---
+>  File                | Volume image          | 00189C02 | --- AE717C2F-1A42-4F2B-8861-78B79CA07E07 
+>  Section             | Compressed            | 00189BEA | ---- Compressed section
+133c133
+<  File                | DXE driver            | 0000E0F1 | ------- 9F3A0016-AE55-4288-829D-D22FD344C347 
+---
+>  File                | DXE driver            | 0000E471 | ------- 9F3A0016-AE55-4288-829D-D22FD344C347 
+135,136c135,136
+<  Section             | Compressed            | 0000E0D1 | -------- Compressed section
+<  Section             | PE32 image            | 0000DD44 | --------- PE32 image section
+---
+>  Section             | Compressed            | 0000E451 | -------- Compressed section
+>  Section             | PE32 image            | 0000E0C4 | --------- PE32 image section
+382c382
+<  File                | DXE driver            | 00002BAD | ------- 8D6756B9-E55E-4D6A-A3A5-5E4D72DDF772 
+---
+>  File                | DXE driver            | 00002C8D | ------- 8D6756B9-E55E-4D6A-A3A5-5E4D72DDF772 
+384,385c384,385
+<  Section             | Compressed            | 00002B6D | -------- Compressed section
+<  Section             | PE32 image            | 00002B44 | --------- PE32 image section
+---
+>  Section             | Compressed            | 00002C4D | -------- Compressed section
+>  Section             | PE32 image            | 00002C24 | --------- PE32 image section
+962c962
+<  Free space          |                       | 00001290 | ------- Volume free space
+---
+>  Free space          |                       | 00000E30 | ------- Volume free space
+964c964
+<  File                | Pad                   | 00000018 | --- Padding file
+---
+>  File                | Pad                   | 00000B88 | --- Padding file
+974c974
+<  Free space          |                       | 0003F2F0 | --- Volume free space
+---
+>  Free space          |                       | 0003E2F0 | --- Volume free space

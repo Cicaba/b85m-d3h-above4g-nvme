@@ -1,0 +1,8 @@
+# third-party downloads and tools: re-download from the sources listed in output/README.md
+/downloads/
+/tools/
+/x/
+
+# local artefacts
+__pycache__/
+*.pyc

@@ -1,0 +1,11 @@
+# firmware images and extracted binaries must never get line-ending or text conversions
+*.F15 binary
+*.F6 binary
+*.F10 binary
+*.F12 binary
+*.efi binary
+*.aml binary
+*.rom binary
+
+# the checksum list must stay LF: sha256sum -c (Git Bash / Linux) cannot parse CRLF here
+output/SHA256SUMS.txt text eol=lf

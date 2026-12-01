@@ -1,0 +1,5 @@
+input nested volume: 0x752000 bytes, 192 files, used 0x7511D0, free 0xE30
+new file 634e8db5-c432-43be-a653-9ca2922cc458  'Nvme'  0x45B5 bytes  (PE32 17792 bytes)
+nested volume grown 0x752000 -> 0x757000 (+20480 bytes); header fields changed at ['0x20', '0x32', '0x38']; free left 0x1878
+outer pad file 0xB88 -> 0x340 bytes; 95540 bytes of files after it kept verbatim (page offset 0x7D8 preserved); free space left 0x3D2F4
+outer file 0x189C02 -> 0x18B450 bytes (+0x184E); LZMA payload 1612765 -> 1618991 bytes; decompressed 0x752028 -> 0x757028

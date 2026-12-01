@@ -1,0 +1,79 @@
+[
+ {
+  "module": "PciBus",
+  "offset": "0x812e",
+  "before": "b8ffffffff030000004c3b",
+  "after": "b8ffffffffffffff004c3b",
+  "what": "do not strip BARs of devices whose 64-bit BAR total is >= 16GB (limit -> 64TB) (ReBarUEFI)"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0x174a",
+  "before": "493b4c24c0771b",
+  "after": "66906690669090",
+  "what": "PciRootBridgeIo.Mem.Read: drop 'end address > 4GB' rejection (ReBarUEFI)"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0x17f1",
+  "before": "493b4c24c0771c",
+  "after": "66906690669090",
+  "what": "PciRootBridgeIo.Mem.Write: drop 'end address > 4GB' rejection (ReBarUEFI)"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0xf64",
+  "before": "73bb",
+  "after": "6690",
+  "what": "SubmitResources: drop 'window length >= 4GB' rejection"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0x906",
+  "before": "83ff047e19e9a5000000",
+  "after": "e9752200009090909090",
+  "what": "AllocateMemoryWindow: PMEM64 window >= 4GB uses the above-4G region"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0x9a1",
+  "before": "488b442470",
+  "after": "e93a220000",
+  "what": "map an allocated window >= 4GB via gDS->SetMemorySpaceAttributes(Base, Len, EFI_MEMORY_UC)"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0x13ee",
+  "before": "e8a1100000",
+  "after": "e94d170000",
+  "what": "Init: register the above-4G MMIO region via gDS->AddMemorySpace"
+ },
+ {
+  "module": "PciHostBridge",
+  "offset": "0x2B40",
+  "before": "",
+  "after": "48ba000000001000000049b800000000700000004533c96a0359488b050ffeffffff5018e82bf9ffffe985e8ffffcccccccccccccccccccccccccccccccccccc83ff03740f83ff047524b8ffffffff4939c67705e98bddffffc7442470ffffffffc74424747f000000e976ddffffe902deffffcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc488b4424704989c348c1e820741a4c89d94c89f249b80000000000000080488b056bfdffffff50404c89d8e996ddffffcccccccccccccccccccccccccccccccc",
+  "what": "appended code (last section grown to 0x260 bytes, SizeOfImage 0x2C20)"
+ },
+ {
+  "module": "NBPEI",
+  "offset": "0x1d81",
+  "before": "8b45fcc64008248b45fcc6400910",
+  "after": "8b45fcc64008278b45fcc6400910",
+  "what": "CPU HOB SizeOfMemorySpace 36 -> 39 bits so 512GB of physical space is usable (ReBarUEFI)"
+ },
+ {
+  "module": "Runtime",
+  "offset": "0x8512",
+  "before": "b9ffffffff490fafc14903c0483bc1776c",
+  "after": "6690669090490fafc14903c06690906690",
+  "what": "CpuIo.Mem access: drop 'end address > 4GB' rejection (ReBarUEFI)"
+ },
+ {
+  "module": "Runtime",
+  "offset": "0x85ee",
+  "before": "b9ffffffff490fafc14903c0483bc1776c",
+  "after": "6690669090490fafc14903c06690906690",
+  "what": "CpuIo.Mem access: drop 'end address > 4GB' rejection (ReBarUEFI)"
+ }
+]

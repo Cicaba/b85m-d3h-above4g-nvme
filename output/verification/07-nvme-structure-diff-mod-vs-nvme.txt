@@ -1,0 +1,49 @@
+UEFIExtract (NE A76) structure report: Above-4G mod image vs NVMe-injected image
+Parser messages printed by UEFIExtract are identical for both images (only the stock alignment warnings):
+    FfsParser::parseFileHeader: file alignment 10h is greater than parent volume alignment 8h
+    FfsParser::parseFileHeader: file alignment 10h is greater than parent volume alignment 8h
+    FfsParser::parseFileHeader: file alignment 10h is greater than parent volume alignment 8h
+    FfsParser::parseFileHeader: file alignment 1000h is greater than parent volume alignment 8h
+    FfsParser::parseFileHeader: file alignment 1000h is greater than parent volume alignment 8h
+
+Differing report rows (40); '-' = mod image, '+' = NVMe image:
+-('RAW', 'Image               | Intel                 | 00000000 | 00800000 | 6A9F8848 |  Intel image', '', '', '')
++('RAW', 'Image               | Intel                 | 00000000 | 00800000 | FB4B04C9 |  Intel image', '', '', '')
+-('RAW', 'Region              | BIOS                  | 00500000 | 00300000 | 56BEFF4D | - BIOS region', '', '', '')
++('RAW', 'Region              | BIOS                  | 00500000 | 00300000 | C76A73CC | - BIOS region', '', '', '')
+-('RAW', 'Volume              | FFSv2                 | 00550000 | 001E0000 | 88D3CF3F | -- 8C8CE578-8A3D-4F1C', '', '', '')
+-('File', '00189C02', 'E0F0DC8E', 'AE717C2F-1A42-4F2B-8861-78B79CA07E07', 'FV_MAIN_NESTED')
+-('RAW', 'Section             | Compressed            | 00550060 | 00189BEA | 71AC21C9 | ---- Compressed secti', '', '', '')
+-('RAW', 'Section             | Volume image          |   N/A    | 00752004 | D053658A | ----- Volume image se', '', '', '')
+-('RAW', 'Volume              | FFSv2                 |   N/A    | 00752000 | 8D9C6892 | ------ 8C8CE578-8A3D-', '', '', '')
++('RAW', 'Volume              | FFSv2                 | 00550000 | 001E0000 | 198E9662 | -- 8C8CE578-8A3D-4F1C', '', '', '')
++('File', '0018B450', 'A9B809C4', 'AE717C2F-1A42-4F2B-8861-78B79CA07E07', 'FV_MAIN_NESTED')
++('RAW', 'Section             | Compressed            | 00550060 | 0018B438 | 8B7D8484 | ---- Compressed secti', '', '', '')
++('RAW', 'Section             | Volume image          |   N/A    | 00757004 | 92378941 | ----- Volume image se', '', '', '')
++('RAW', 'Volume              | FFSv2                 |   N/A    | 00757000 | E4F078BE | ------ 8C8CE578-8A3D-', '', '', '')
+-('RAW', 'Free space          |                       |   N/A    | 00000E30 | DA07C428 | ------- Volume free s', '', '', '')
++('File', '000045B5', 'BD41DD53', '634E8DB5-C432-43BE-A653-9CA2922CC458', 'Nvme')
++('RAW', 'Section             | Compressed            |   N/A    | 0000459D | 9BA86E36 | -------- Compressed s', '', '', '')
++('RAW', 'Section             | PE32 image            |   N/A    | 00004584 | B321D094 | --------- PE32 image ', '', '', '')
++('RAW', 'Section             | UI                    |   N/A    | 0000000E | 975FF07F | --------- UI section', '', '', '')
++('RAW', 'Free space          |                       |   N/A    | 00001878 | 33502F24 | ------- Volume free s', '', '', '')
+-('RAW', 'File                | Pad                   | 006D9C50 | 00000B88 | 19822262 | --- Padding file', '', '', '')
+-('RAW', 'File                | Raw                   | 006DA7D8 | 00015418 | 7E920FC0 | --- 17088572-377F-44E', '', '', '')
+-('RAW', 'Intel microcode     |                       | 006DA7F0 | 00005000 | AA78ECC8 | ---- Intel microcode', '', '', '')
+-('RAW', 'Intel microcode     |                       | 006DF7F0 | 00004C00 | FDB949CA | ---- Intel microcode', '', '', '')
+-('RAW', 'Intel microcode     |                       | 006E43F0 | 00005800 | 2F75FA4C | ---- Intel microcode', '', '', '')
+-('RAW', 'Intel microcode     |                       | 006E9BF0 | 00006000 | B104B7A0 | ---- Intel microcode', '', '', '')
++('RAW', 'File                | Pad                   | 006DB498 | 00000340 | 36C211DD | --- Padding file', '', '', '')
++('RAW', 'File                | Raw                   | 006DB7D8 | 00015418 | 7E920FC0 | --- 17088572-377F-44E', '', '', '')
++('RAW', 'Intel microcode     |                       | 006DB7F0 | 00005000 | AA78ECC8 | ---- Intel microcode', '', '', '')
++('RAW', 'Intel microcode     |                       | 006E07F0 | 00004C00 | FDB949CA | ---- Intel microcode', '', '', '')
++('RAW', 'Intel microcode     |                       | 006E53F0 | 00005800 | 2F75FA4C | ---- Intel microcode', '', '', '')
++('RAW', 'Intel microcode     |                       | 006EABF0 | 00006000 | B104B7A0 | ---- Intel microcode', '', '', '')
+-('RAW', 'Section             | PEI dependency        | 006EFC08 | 00000028 | 2CAB6DA9 | ---- PEI dependency s', '', '', '')
+-('RAW', 'Section             | PE32 image            | 006EFC30 | 000020C4 | 6F326D2B | ---- PE32 image secti', '', '', '')
+-('RAW', 'Section             | UI                    | 006F1CF4 | 00000018 | 83BC0090 | ---- UI section', '', '', '')
+-('RAW', 'Free space          |                       | 006F1D10 | 0003E2F0 | 2E058D2A | --- Volume free space', '', '', '')
++('RAW', 'Section             | PEI dependency        | 006F0C08 | 00000028 | 2CAB6DA9 | ---- PEI dependency s', '', '', '')
++('RAW', 'Section             | PE32 image            | 006F0C30 | 000020C4 | 6F326D2B | ---- PE32 image secti', '', '', '')
++('RAW', 'Section             | UI                    | 006F2CF4 | 00000018 | 83BC0090 | ---- UI section', '', '', '')
++('RAW', 'Free space          |                       | 006F2D10 | 0003D2F0 | 4AA79FB0 | --- Volume free space', '', '', '')
